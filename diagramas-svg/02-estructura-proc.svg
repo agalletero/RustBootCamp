@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="900" height="700" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="procGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" style="stop-color:#c8e6c9;stop-opacity:1"/>
+      <stop offset="1" style="stop-color:#a5d6a7;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="900" height="700" fill="#fafafa"/>
+  <text x="450" y="40" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#2e7d32" style="white-space: pre;">Estructura del Sistema de Archivos /proc</text>
+  <rect x="400" y="70" width="100" height="40" rx="5" fill="url(#procGrad)" stroke="#2e7d32" stroke-width="2" filter="url(#shadow)"/>
+  <text x="450" y="95" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#1b5e20" style="white-space: pre;">/proc</text>
+  <line x1="450" y1="110" x2="450" y2="140" stroke="#666" stroke-width="2"/>
+  <line x1="150" y1="140" x2="750" y2="140" stroke="#666" stroke-width="2"/>
+  <line x1="150" y1="140" x2="150" y2="170" stroke="#666" stroke-width="2"/>
+  <rect x="100" y="170" width="100" height="35" rx="5" fill="#fff" stroke="#1976d2" stroke-width="2"/>
+  <text x="150" y="193" text-anchor="middle" font-family="Arial" font-size="12" fill="#1976d2" style="white-space: pre;">1/</text>
+  <line x1="150" y1="205" x2="150" y2="230" stroke="#666" stroke-width="1"/>
+  <line x1="80" y1="230" x2="220" y2="230" stroke="#666" stroke-width="1"/>
+  <line x1="80" y1="230" x2="80" y2="250" stroke="#666" stroke-width="1"/>
+  <rect x="50" y="250" width="60" height="25" rx="3" fill="#e3f2fd" stroke="#1976d2" stroke-width="1"/>
+  <text x="80" y="267" text-anchor="middle" font-family="Arial" font-size="10" fill="#1565c0" style="white-space: pre;">stat</text>
+  <line x1="150" y1="230" x2="150" y2="250" stroke="#666" stroke-width="1"/>
+  <rect x="120" y="250" width="60" height="25" rx="3" fill="#e3f2fd" stroke="#1976d2" stroke-width="1"/>
+  <text x="150" y="267" text-anchor="middle" font-family="Arial" font-size="10" fill="#1565c0" style="white-space: pre;">status</text>
+  <line x1="220" y1="230" x2="220" y2="250" stroke="#666" stroke-width="1"/>
+  <rect x="190" y="250" width="60" height="25" rx="3" fill="#e3f2fd" stroke="#1976d2" stroke-width="1"/>
+  <text x="220" y="267" text-anchor="middle" font-family="Arial" font-size="10" fill="#1565c0" style="white-space: pre;">fd/</text>
+  <text x="150" y="300" text-anchor="middle" font-family="Arial" font-size="11" fill="#666" style="white-space: pre;">Directorio por proceso</text>
+  <text x="150" y="315" text-anchor="middle" font-family="Arial" font-size="10" fill="#888" style="white-space: pre;">(PID de cada proceso)</text>
+  <line x1="350" y1="140" x2="350" y2="170" stroke="#666" stroke-width="2"/>
+  <rect x="290" y="170" width="120" height="35" rx="5" fill="#fff" stroke="#f57c00" stroke-width="2"/>
+  <text x="350" y="193" text-anchor="middle" font-family="Arial" font-size="12" fill="#e65100" style="white-space: pre;">cpuinfo</text>
+  <line x1="350" y1="205" x2="350" y2="230" stroke="#666" stroke-width="1"/>
+  <rect x="290" y="230" width="120" height="25" rx="3" fill="#fff3e0" stroke="#f57c00" stroke-width="1"/>
+  <text x="350" y="247" text-anchor="middle" font-family="Arial" font-size="10" fill="#e65100" style="white-space: pre;">Modelo, cores, flags</text>
+  <line x1="350" y1="256.534" x2="350" y2="290" stroke="#666" stroke-width="2" style=""/>
+  <rect x="290" y="290" width="120" height="35" rx="5" fill="#fff" stroke="#f57c00" stroke-width="2"/>
+  <text x="350" y="313" text-anchor="middle" font-family="Arial" font-size="12" fill="#e65100" style="white-space: pre;">meminfo</text>
+  <text x="350" y="350" text-anchor="middle" font-family="Arial" font-size="11" fill="#666" style="white-space: pre;">Info estática del sistema</text>
+  <line x1="550" y1="140" x2="550" y2="170" stroke="#666" stroke-width="2"/>
+  <rect x="510" y="170" width="80" height="35" rx="5" fill="#fff" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="550" y="193" text-anchor="middle" font-family="Arial" font-size="12" fill="#4a148c" style="white-space: pre;">net/</text>
+  <line x1="550" y1="205" x2="550" y2="230" stroke="#666" stroke-width="1"/>
+  <line x1="480" y1="230" x2="620" y2="230" stroke="#666" stroke-width="1"/>
+  <line x1="480" y1="230" x2="480" y2="250" stroke="#666" stroke-width="1"/>
+  <rect x="440" y="250" width="80" height="25" rx="3" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="480" y="267" text-anchor="middle" font-family="Arial" font-size="10" fill="#4a148c" style="white-space: pre;">tcp</text>
+  <line x1="550" y1="230" x2="550" y2="250" stroke="#666" stroke-width="1"/>
+  <rect x="510" y="250" width="80" height="25" rx="3" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="550" y="267" text-anchor="middle" font-family="Arial" font-size="10" fill="#4a148c" style="white-space: pre;">udp</text>
+  <line x1="620" y1="230" x2="620" y2="250" stroke="#666" stroke-width="1"/>
+  <rect x="580" y="250" width="80" height="25" rx="3" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="620" y="267" text-anchor="middle" font-family="Arial" font-size="10" fill="#4a148c" style="white-space: pre;">dev</text>
+  <text x="550" y="300" text-anchor="middle" font-family="Arial" font-size="11" fill="#666" style="white-space: pre;">Estadísticas de red</text>
+  <line x1="750" y1="140" x2="750" y2="170" stroke="#666" stroke-width="2"/>
+  <rect x="710" y="170" width="80" height="35" rx="5" fill="#fff" stroke="#c62828" stroke-width="2"/>
+  <text x="750" y="193" text-anchor="middle" font-family="Arial" font-size="12" fill="#c62828" style="white-space: pre;">self/ →</text>
+  <line x1="739.298" y1="223.284" x2="769.654" y2="223.283" stroke="#c62828" stroke-width="2" stroke-dasharray="5,5" style="transform-box: fill-box; transform-origin: 50% 50%;" transform="matrix(0, 1, -1, 0, 0.000054, -0.000062)"/>
+  <polygon points="750.061 237.596 760.061 242.596 750.061 247.596" fill="#c62828" style="transform-box: fill-box; transform-origin: 50% 50%;" transform="matrix(0, 1, -1, 0, -0.000008, 0.000002)"/>
+  <rect x="697" y="248" width="120" height="30" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1"/>
+  <text x="757" y="268" text-anchor="middle" font-family="Arial" font-size="11" fill="#c62828" style="white-space: pre; font-size: 11px;">/proc/$$ (PID actual)</text>
+  <text x="750" y="300" text-anchor="middle" font-family="Arial" font-size="11" fill="#666" style="white-space: pre; font-size: 11px;">Symlink al proceso</text>
+  <text x="750" y="315" text-anchor="middle" font-family="Arial" font-size="10" fill="#888" style="white-space: pre; font-size: 10px;">que accede a /proc</text>
+  <rect x="50" y="400" width="380" height="250" rx="10" fill="#f5f5f5" stroke="#ddd" stroke-width="1"/>
+  <text x="240" y="430" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#333" style="white-space: pre;">/proc/[pid]/stat - Campos Clave</text>
+  <rect x="70" y="450" width="340" height="180" fill="#fff"/>
+  <line x1="70" y1="475" x2="410" y2="475" stroke="#ddd" stroke-width="1"/>
+  <line x1="120" y1="450" x2="120" y2="630" stroke="#ddd" stroke-width="1"/>
+  <line x1="287.456" y1="452.247" x2="287.456" y2="632.247" stroke="#ddd" stroke-width="1"/>
+  <text x="95" y="468" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#555" style="white-space: pre;">Field</text>
+  <text x="220" y="468" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#555" style="white-space: pre;">Valor</text>
+  <text x="365" y="468" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#555" style="white-space: pre;">Significado</text>
+  <text x="95" y="495" text-anchor="middle" font-family="Courier New" font-size="11" fill="#333" style="white-space: pre;">(1)</text>
+  <text x="220" y="495" text-anchor="middle" font-family="Courier New" font-size="11" fill="#1976d2" style="white-space: pre;">1234</text>
+  <text x="295" y="495" text-anchor="start" font-family="Arial" font-size="10" fill="#666" style="white-space: pre; font-size: 10px;">PID (Process ID)</text>
+  <text x="95" y="520" text-anchor="middle" font-family="Courier New" font-size="11" fill="#333" style="white-space: pre;">(2)</text>
+  <text x="220" y="520" text-anchor="middle" font-family="Courier New" font-size="11" fill="#1976d2" style="white-space: pre;">(bash)</text>
+  <text x="295" y="520" text-anchor="start" font-family="Arial" font-size="10" fill="#666" style="white-space: pre; font-size: 10px;">Nombre (comm)</text>
+  <text x="95" y="545" text-anchor="middle" font-family="Courier New" font-size="11" fill="#333" style="white-space: pre;">(3)</text>
+  <text x="220" y="545" text-anchor="middle" font-family="Courier New" font-size="11" fill="#f57c00" style="white-space: pre;">S</text>
+  <text x="295" y="545" text-anchor="start" font-family="Arial" font-size="10" fill="#666" style="white-space: pre; font-size: 10px;">Estado: R/S/D/Z/T</text>
+  <text x="95" y="570" text-anchor="middle" font-family="Courier New" font-size="11" fill="#333" style="white-space: pre;">(14)</text>
+  <text x="220" y="570" text-anchor="middle" font-family="Courier New" font-size="11" fill="#1976d2" style="white-space: pre;">1234</text>
+  <text x="295" y="570" text-anchor="start" font-family="Arial" font-size="10" fill="#666" style="white-space: pre; font-size: 10px;">UTIME (ticks usuario)</text>
+  <text x="95" y="595" text-anchor="middle" font-family="Courier New" font-size="11" fill="#333" style="white-space: pre;">(24)</text>
+  <text x="220" y="595" text-anchor="middle" font-family="Courier New" font-size="11" fill="#1976d2" style="white-space: pre;">456</text>
+  <text x="295" y="595" text-anchor="start" font-family="Arial" font-size="10" fill="#666" style="white-space: pre; font-size: 10px;">RSS (páginas memoria)</text>
+  <rect x="480" y="400" width="370" height="250" rx="10" fill="#fff3e0" stroke="#ffcc80" stroke-width="1"/>
+  <text x="665" y="430" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#e65100" style="white-space: pre;">Estados de Proceso</text>
+  <circle cx="520" cy="460" r="15" fill="#4caf50"/>
+  <text x="520" y="465" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" style="white-space: pre;">R</text>
+  <text x="550" y="465" text-anchor="start" font-family="Arial" font-size="12" fill="#333" style="white-space: pre;">Running - Ejecutando o listo</text>
+  <circle cx="520" cy="495" r="15" fill="#2196f3"/>
+  <text x="520" y="500" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" style="white-space: pre;">S</text>
+  <text x="550" y="500" text-anchor="start" font-family="Arial" font-size="12" fill="#333" style="white-space: pre;">Sleeping - Espera I/O</text>
+  <circle cx="520" cy="530" r="15" fill="#9c27b0"/>
+  <text x="520" y="535" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" style="white-space: pre;">D</text>
+  <text x="550" y="535" text-anchor="start" font-family="Arial" font-size="12" fill="#333" style="white-space: pre;">Disk sleep - Uninterruptible</text>
+  <circle cx="520" cy="565" r="15" fill="#f44336"/>
+  <text x="520" y="570" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" style="white-space: pre;">Z</text>
+  <text x="550" y="570" text-anchor="start" font-family="Arial" font-size="12" fill="#333" style="white-space: pre;">Zombie - Terminado, no reaped</text>
+  <circle cx="520" cy="600" r="15" fill="#ff9800"/>
+  <text x="520" y="605" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" style="white-space: pre;">T</text>
+  <text x="550" y="605" text-anchor="start" font-family="Arial" font-size="12" fill="#333" style="white-space: pre;">Stopped - Señal SIGSTOP</text>
+</svg>

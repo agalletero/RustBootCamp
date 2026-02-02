@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+    <filter id="shadow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="3" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="#f5f5f5"/>
+
+  <text x="400" y="40" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#333">Estados de un Proceso Linux (Scheduler)</text>
+  <text x="400" y="65" text-anchor="middle" font-family="Arial" font-size="14" fill="#666">Como se ve en /proc/[pid]/stat campo (3) y su significado real</text>
+
+  <!-- RUNNING -->
+  <circle cx="400" cy="150" r="50" fill="#4caf50" filter="url(#shadow2)"/>
+  <text x="400" y="145" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#fff">R</text>
+  <text x="400" y="165" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">RUNNING</text>
+
+  <!-- RUNNABLE (subtle difference from running) -->
+  <circle cx="200" cy="280" r="45" fill="#81c784" stroke="#4caf50" stroke-width="3" filter="url(#shadow2)"/>
+  <text x="200" y="275" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">RUNNABLE</text>
+  <text x="200" y="292" text-anchor="middle" font-family="Arial" font-size="10" fill="#fff">En cola</text>
+
+  <!-- SLEEPING -->
+  <circle cx="600" cy="280" r="50" fill="#2196f3" filter="url(#shadow2)"/>
+  <text x="600" y="275" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">S</text>
+  <text x="600" y="292" text-anchor="middle" font-family="Arial" font-size="9" fill="#fff">SLEEPING</text>
+  <text x="600" y="305" text-anchor="middle" font-family="Arial" font-size="8" fill="#e3f2fd">(Interruptible)</text>
+
+  <!-- DISK SLEEP -->
+  <circle cx="650" cy="450" r="45" fill="#9c27b0" filter="url(#shadow2)"/>
+  <text x="650" y="445" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">D</text>
+  <text x="650" y="462" text-anchor="middle" font-family="Arial" font-size="9" fill="#fff">DISK SLEEP</text>
+  <text x="650" y="475" text-anchor="middle" font-family="Arial" font-size="8" fill="#f3e5f5">Uninterruptible</text>
+
+  <!-- STOPPED -->
+  <circle cx="400" cy="500" r="45" fill="#ff9800" filter="url(#shadow2)"/>
+  <text x="400" y="495" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">T</text>
+  <text x="400" y="512" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">STOPPED</text>
+
+  <!-- ZOMBIE -->
+  <circle cx="150" cy="450" r="45" fill="#f44336" filter="url(#shadow2)"/>
+  <text x="150" y="445" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">Z</text>
+  <text x="150" y="462" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">ZOMBIE</text>
+
+  <!-- Transiciones -->
+
+  <!-- Running to Runnable (scheduler) -->
+  <path d="M 360 180 Q 280 210 230 250" fill="none" stroke="#666" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="280" y="210" font-family="Arial" font-size="10" fill="#555">schedule()</text>
+  <text x="280" y="222" font-family="Arial" font-size="9" fill="#888">(time slice expired)</text>
+
+  <!-- Runnable to Running -->
+  <path d="M 240 250 Q 320 210 360 180" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="280" y="195" font-family="Arial" font-size="10" fill="#333">schedule()</text>
+  <text x="280" y="207" font-family="Arial" font-size="9" fill="#888">(scheduled on CPU)</text>
+
+  <!-- Running to Sleeping (I/O) -->
+  <path d="M 440 180 Q 520 210 560 250" fill="none" stroke="#2196f3" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="510" y="210" font-family="Arial" font-size="10" fill="#1976d2">I/O request</text>
+  <text x="510" y="222" font-family="Arial" font-size="9" fill="#666">read(), write(), sleep()</text>
+
+  <!-- Sleeping to Runnable (wakeup) -->
+  <path d="M 560 310 Q 520 350 440 380" fill="none" stroke="#4caf50" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="520" y="350" font-family="Arial" font-size="10" fill="#4caf50">wakeup()</text>
+  <text x="520" y="362" font-family="Arial" font-size="9" fill="#888">(I/O complete)</text>
+
+  <!-- Sleeping to Disk Sleep -->
+  <path d="M 645 330 Q 660 380 650 405" fill="none" stroke="#9c27b0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="675" y="380" font-family="Arial" font-size="10" fill="#7b1fa2">Sync I/O</text>
+  <text x="675" y="392" font-family="Arial" font-size="9" fill="#888">(uninterruptible)</text>
+
+  <!-- Disk Sleep to Runnable -->
+  <path d="M 605 420 Q 450 380 250 310" fill="none" stroke="#9c27b0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="420" y="380" font-family="Arial" font-size="9" fill="#666">I/O complete (cannot be interrupted)</text>
+
+  <!-- Running to Stopped -->
+  <path d="M 400 200 L 400 455" fill="none" stroke="#ff9800" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="410" y="330" font-family="Arial" font-size="10" fill="#e65100">SIGSTOP</text>
+  <text x="410" y="342" font-family="Arial" font-size="9" fill="#888">(Ctrl+Z o kill -STOP)</text>
+
+  <!-- Stopped to Runnable -->
+  <path d="M 355 500 Q 250 480 220 330" fill="none" stroke="#4caf50" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="280" y="450" font-family="Arial" font-size="10" fill="#4caf50">SIGCONT</text>
+  <text x="280" y="462" font-family="Arial" font-size="9" fill="#888">(fg, bg, o kill -CONT)</text>
+
+  <!-- Running to Zombie (exit) -->
+  <path d="M 350 150 Q 200 150 170 405" fill="none" stroke="#f44336" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="250" y="140" font-family="Arial" font-size="10" fill="#c62828">exit()</text>
+  <text x="250" y="152" font-family="Arial" font-size="9" fill="#888">(process terminates)</text>
+
+  <!-- Zombie note -->
+  <rect x="50" y="520" width="200" height="60" rx="5" fill="#ffebee" stroke="#f44336" stroke-width="1"/>
+  <text x="150" y="545" text-anchor="middle" font-family="Arial" font-size="11" fill="#c62828">⚠️ ZOMBIE REQUIRE:</text>
+  <text x="150" y="565" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">wait() por el padre</text>
+  <text x="150" y="580" text-anchor="middle" font-family="Arial" font-size="9" fill="#888">para liberar PID</text>
+
+  <!-- Legend /proc values -->
+  <rect x="550" y="520" width="220" height="60" rx="5" fill="#e3f2fd" stroke="#1976d2" stroke-width="1"/>
+  <text x="660" y="545" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#1976d2">/proc/[pid]/stat</text>
+  <text x="660" y="565" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">Campo (3): Estado</text>
+  <text x="660" y="580" text-anchor="middle" font-family="Arial" font-size="9" fill="#888">R S D Z T (y variantes)</text>
+
+  <!-- Notes -->
+  <text x="400" y="560" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">El scheduler decide qué RUNNABLE pasa a RUNNING según prioridad (nice) y política (SCHED_FIFO, etc)</text>
+
+</svg>

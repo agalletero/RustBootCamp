@@ -1,0 +1,28 @@
+[package]
+name = "falco-mini"
+version = "0.4.0"
+edition = "2021"
+authors = ["Sysadmin Team"]
+build = "build.rs"
+
+[dependencies]
+libbpf-rs = { version = "0.22", features = ["novendor"] }
+anyhow = "1.0"
+tokio = { version = "1.35", features = ["rt-multi-thread", "macros", "time", "sync", "signal"] }
+clap = { version = "4.0", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+chrono = "0.4"
+
+[build-dependencies]
+libbpf-cargo = "0.22"
+pkg-config = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
